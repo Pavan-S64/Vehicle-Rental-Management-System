@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Bookings - Vehicle Rental{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">Manage Bookings</h3>
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Customer</th>
+                <th>Vehicle</th>
+                <th>Pickup</th>
+                <th>Return</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.customer.username }}</td>
+                    <td>{{ booking.vehicle.brand }} {{ booking.vehicle.name }}</td>
+                    <td>{{ booking.pickup_date }}</td>
+                    <td>{{ booking.return_date }}</td>
+                    <td>₹{{ booking.total_amount }}</td>
+                    <td>
+                        <span class="badge
+                            {% if booking.status == 'Approved' %}bg-success
+                            {% elif booking.status == 'Pending' %}bg-warning text-dark
+                            {% elif booking.status == 'Completed' %}bg-primary
+                            {% else %}bg-danger{% endif %}">
+                            {{ booking.status }}
+                        </span>
+                    </td>
+                    <td class="text-nowrap">
+                        {% if booking.status == 'Pending' %}
+                            <form method="POST" action="{% url 'approve_booking' booking.pk %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-success">Approve</button>
+                            </form>
+                            <form method="POST" action="{% url 'reject_booking' booking.pk %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="8" class="text-muted">No bookings yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

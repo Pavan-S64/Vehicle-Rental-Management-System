@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}My Bookings - Vehicle Rental{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h3 class="mb-4 fw-bold text-white">My Bookings</h3>
+
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle shadow-sm rounded overflow-hidden">
+            <thead>
+                <tr>
+                    <th>Vehicle</th>
+                    <th>Pickup Date</th>
+                    <th>Return Date</th>
+                    <th>Total Days</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                    <tr>
+                        <td class="fw-semibold">{{ booking.vehicle.brand }} {{ booking.vehicle.name }}</td>
+                        <td>{{ booking.pickup_date }}</td>
+                        <td>{{ booking.return_date }}</td>
+                        <td>{{ booking.total_days }}</td>
+                        <td class="fw-bold text-primary">₹{{ booking.total_amount }}</td>
+                        <td>
+                            <span class="badge
+                                {% if booking.status|lower == 'approved' %}bg-success
+                                {% elif booking.status|lower == 'pending' %}bg-warning text-dark
+                                {% elif booking.status|lower == 'completed' %}bg-primary
+                                {% else %}bg-danger{% endif %}">
+                                {{ booking.status }}
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            {% if booking.status|lower == 'approved' %}
+                                <a href="{% url 'process_payment' booking.pk %}" class="btn btn-sm btn-success fw-semibold">
+                                    <i class="fa-solid fa-credit-card me-1"></i> Pay ₹{{ booking.total_amount }}
+                                </a>
+                            {% elif booking.status|lower == 'pending' %}
+                                <form method="POST" action="{% url 'cancel_booking' booking.pk %}" class="d-inline" onsubmit="return confirm('Cancel this booking?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                </form>
+                            {% else %}
+                                <span class="text-muted small">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="text-center p-5 rounded shadow-sm border">
+            <i class="fa-solid fa-calendar-xmark fa-3x text-muted mb-3 opacity-50"></i>
+            <h5 class="fw-bold">No Bookings Found</h5>
+            <p class="text-muted mb-4">You haven't made any vehicle bookings yet.</p>
+            <a href="{% url 'vehicle_list' %}" class="btn text-white px-4 rounded-pill" style="background-color: #2563EB;">
+                Browse Vehicles
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,308 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create an Account - Vehicle Rental{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Default Dark Mode Theme Variables */
+    :root {
+        --reg-card-bg: #0f172a;
+        --input-bg: #1e293b;
+        --input-border: rgba(255, 255, 255, 0.12);
+        --input-text: #f8fafc;
+        --input-placeholder: #94a3b8;
+        --text-heading: #ffffff;
+        --text-body: #94a3b8;
+        --brand-blue: #1683ff;
+    }
+
+    /* Light Mode Theme Variables */
+    [data-bs-theme="light"],
+    body.light-mode {
+        --reg-card-bg: #f8fafc;
+        --input-bg: #e2e8f0;
+        --input-border: #cbd5e1;
+        --input-text: #0f172a;
+        --input-placeholder: #475569;
+        --text-heading: #0f172a;
+        --text-body: #475569;
+        --brand-blue: #1683ff;
+    }
+
+    .register-card {
+        border: 1px solid var(--input-border) !important;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        background-color: var(--reg-card-bg) !important;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        transition: background-color 0.3s ease;
+    }
+
+    /* Hero side with background image and gradient overlay */
+    .register-hero {
+        background: linear-gradient(135deg, rgba(11, 19, 41, 0.92) 0%, rgba(15, 23, 42, 0.85) 100%),
+        url("{% static 'images/car-off.jpeg' %}") center / cover no-repeat !important;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 3.5rem 2.5rem;
+        position: relative;
+    }
+
+    .hero-feature-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        flex-shrink: 0;
+    }
+
+    .form-section {
+        background-color: var(--reg-card-bg) !important;
+        transition: background-color 0.3s ease;
+    }
+
+    /* Dynamic Form Floating Inputs */
+    .form-floating>.form-control,
+    .form-floating>.form-control:focus {
+        background-color: var(--input-bg) !important;
+        border-color: var(--input-border) !important;
+        color: var(--input-text) !important;
+    }
+
+    .form-floating>label {
+        color: var(--input-placeholder) !important;
+    }
+
+    .form-control:focus {
+        border-color: var(--brand-blue) !important;
+        box-shadow: 0 0 0 4px rgba(22, 131, 255, 0.25) !important;
+    }
+
+    /* Text Colors */
+    .dynamic-heading {
+        color: var(--text-heading) !important;
+    }
+
+    .dynamic-subtext {
+        color: var(--text-body) !important;
+    }
+
+    .btn-register {
+        background-color: var(--brand-blue);
+        border: none;
+        padding: 0.85rem;
+        font-weight: 600;
+        border-radius: 0.6rem;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .btn-register:hover {
+        background-color: #0066e6;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(22, 131, 255, 0.35);
+    }
+
+    .password-hint {
+        font-size: 0.825rem;
+        transition: color 0.2s ease;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-3">
+    <div class="col-lg-10 col-xl-9">
+        <div class="card register-card">
+            <div class="row g-0">
+
+                <!-- Left Feature Side (Hero Panel) -->
+                <div class="col-lg-5 register-hero d-none d-lg-flex">
+                    <div>
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="fa-solid fa-car-side fa-2x me-2"></i>
+                            <span class="fs-4 fw-bold tracking-wide">VRMS</span>
+                        </div>
+                        <h2 class="fw-bold mb-3">Drive Your Next Adventure.</h2>
+                        <p class="opacity-75 mb-4">Create a free account to unlock seamless car rentals, instant booking
+                            approvals, and affordable daily rates.</p>
+
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="hero-feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                            <div>
+                                <h6 class="mb-0 fw-semibold">Instant Reservation</h6>
+                                <small class="opacity-75">Book cars in under 2 minutes</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="hero-feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div>
+                                <h6 class="mb-0 fw-semibold">Verified Vehicles</h6>
+                                <small class="opacity-75">Inspected & fully insured fleet</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="hero-feature-icon"><i class="fa-solid fa-headset"></i></div>
+                            <div>
+                                <h6 class="mb-0 fw-semibold">24/7 Support</h6>
+                                <small class="opacity-75">We are here whenever you need us</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-top border-white-20 opacity-75">
+                        <small>&copy; {% now "Y" %} Vehicle Rental System. Safe & Secure.</small>
+                    </div>
+                </div>
+
+                <!-- Right Form Side -->
+                <div class="col-lg-7 form-section p-4 p-md-5">
+                    <div class="mb-4">
+                        <h3 class="fw-bold dynamic-heading mb-1">Get Started</h3>
+                        <p class="dynamic-subtext small">Fill in your details to create your customer account.</p>
+                    </div>
+
+                    <form method="POST" id="registerForm" novalidate>
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger py-2 small">{{ form.non_field_errors }}</div>
+                        {% endif %}
+
+                        <!-- First & Last Name -->
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    {{ form.first_name }}
+                                    <label>First Name</label>
+                                </div>
+                                {% if form.first_name.errors %}<div class="text-danger small mt-1">{{
+                                    form.first_name.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    {{ form.last_name }}
+                                    <label>Last Name</label>
+                                </div>
+                                {% if form.last_name.errors %}<div class="text-danger small mt-1">{{
+                                    form.last_name.errors.0 }}</div>{% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Username -->
+                        <div class="form-floating mb-3">
+                            {{ form.username }}
+                            <label>Username</label>
+                            {% if form.username.errors %}<div class="text-danger small mt-1">{{ form.username.errors.0
+                                }}</div>{% endif %}
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-floating mb-3">
+                            {{ form.email }}
+                            <label>Email Address</label>
+                            {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}
+                            </div>{% endif %}
+                        </div>
+
+                        <!-- Phone & Address -->
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-5">
+                                <div class="form-floating">
+                                    {{ form.phone }}
+                                    <label>Phone</label>
+                                </div>
+                                {% if form.phone.errors %}<div class="text-danger small mt-1">{{ form.phone.errors.0 }}
+                                </div>{% endif %}
+                            </div>
+                            <div class="col-md-7">
+                                <div class="form-floating">
+                                    {{ form.address }}
+                                    <label>Address</label>
+                                </div>
+                                {% if form.address.errors %}<div class="text-danger small mt-1">{{ form.address.errors.0
+                                    }}</div>{% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Passwords with Interactive Match Check -->
+                        <div class="row g-2 mb-2">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    {{ form.password1 }}
+                                    <label>Password</label>
+                                </div>
+                                {% if form.password1.errors %}<div class="text-danger small mt-1">{{
+                                    form.password1.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    {{ form.password2 }}
+                                    <label>Confirm Password</label>
+                                </div>
+                                {% if form.password2.errors %}<div class="text-danger small mt-1">{{
+                                    form.password2.errors.0 }}</div>{% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Real-time feedback text -->
+                        <div id="passwordMatchMessage" class="password-hint dynamic-subtext mb-4">
+                            <i class="fa-solid fa-circle-info me-1"></i> Passwords must match.
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-register w-100 text-white">
+                            <i class="fa-solid fa-user-plus me-2"></i>Create Account
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <span class="dynamic-subtext small">Already have an account?</span>
+                        <a href="{% url 'login' %}" class="fw-bold text-decoration-none ms-1"
+                            style="color: var(--brand-blue);">Log in here</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Interactive client-side password matching feedback
+    const p1 = document.querySelector('input[name="password1"]');
+    const p2 = document.querySelector('input[name="password2"]');
+    const matchMsg = document.getElementById('passwordMatchMessage');
+
+    function checkPasswords() {
+        if (!p1.value || !p2.value) {
+            matchMsg.className = "password-hint dynamic-subtext mb-4";
+            matchMsg.innerHTML = '<i class="fa-solid fa-circle-info me-1"></i> Passwords must match.';
+            return;
+        }
+
+        if (p1.value === p2.value) {
+            matchMsg.className = "password-hint text-success mb-4";
+            matchMsg.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i> Passwords match!';
+        } else {
+            matchMsg.className = "password-hint text-danger mb-4";
+            matchMsg.innerHTML = '<i class="fa-solid fa-circle-xmark me-1"></i> Passwords do not match.';
+        }
+    }
+
+    if (p1 && p2) {
+        p1.addEventListener('input', checkPasswords);
+        p2.addEventListener('input', checkPasswords);
+    }
+</script>
+{% endblock %}

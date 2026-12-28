@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Book {{ vehicle.brand }} {{ vehicle.name }} - Vehicle Rental{% endblock %}
+
+{% block content %}
+<style>
+    /* Light Mode Default Styling */
+    .booking-card {
+        background-color: #ffffff;
+        color: #212529;
+    }
+    
+    .booking-input {
+        background-color: #f8fafc;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+    }
+
+    .booking-input::-webkit-calendar-picker-indicator {
+        filter: none;
+        cursor: pointer;
+    }
+
+    /* Dark Mode Auto-Adaptation */
+    [data-bs-theme="dark"] .booking-card {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+    }
+
+    [data-bs-theme="dark"] .booking-input {
+        background-color: #0f172a !important;
+        color: #f8fafc !important;
+        border-color: #334155 !important;
+    }
+
+    [data-bs-theme="dark"] .booking-input::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+    }
+</style>
+
+<div class="container my-4">
+    <a href="{% url 'vehicle_detail' vehicle.pk %}" class="btn btn-link ps-0 mb-3 text-decoration-none">
+        <i class="fa-solid fa-arrow-left"></i> Back to {{ vehicle.brand }} {{ vehicle.name }}
+    </a>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 booking-card">
+                <div class="card-body p-4">
+                    <h3 class="mb-1 fw-bold">Book {{ vehicle.brand }} {{ vehicle.name }}</h3>
+                    <p class="text-muted mb-4 fw-semibold">₹{{ vehicle.daily_rate|default:"0" }} / day</p>
+
+                    <form method="POST" novalidate>
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Pickup Date</label>
+                            <input type="date" name="pickup_date" id="id_pickup_date" class="form-control booking-input" required>
+                            {% if form.pickup_date.errors %}
+                                <div class="text-danger small mt-1">{{ form.pickup_date.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Return Date</label>
+                            <input type="date" name="return_date" id="id_return_date" class="form-control booking-input" required>
+                            {% if form.return_date.errors %}
+                                <div class="text-danger small mt-1">{{ form.return_date.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <p class="text-muted small my-3">
+                            <i class="fa-solid fa-circle-info me-1"></i>
+                            Total amount is calculated automatically based on the number of days.
+                        </p>
+
+                        <button type="submit" class="btn w-100 text-white py-2 fw-semibold" style="background-color: #2563EB;">
+                            Confirm Booking Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

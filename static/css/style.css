@@ -1,0 +1,69 @@
+/* ==========================================================
+   Vehicle Rental Management System - custom styles
+   Color palette (from project spec):
+   Primary #2563EB | Success #22C55E | Warning #F59E0B
+   Danger  #EF4444 | Background #F8FAFC
+   ========================================================== */
+
+body {
+    background-color: #F8FAFC;
+}
+
+/* Django's default form widgets don't include Bootstrap's
+   "form-control"/"form-select" classes. Rather than editing
+   every form field in forms.py, we style raw inputs globally
+   here so every form in the project looks consistent. */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="file"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #CBD5E1;
+    border-radius: 0.375rem;
+    background-color: #fff;
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* Card hover lift for browsable listings (vehicles grid) */
+.card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card.h-100:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Navbar link spacing on larger screens */
+.navbar-nav .nav-link {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+/* Status badges - slightly larger, consistent padding */
+.badge {
+    font-weight: 500;
+    padding: 0.4em 0.7em;
+}
+
+footer small {
+    color: #64748B;
+}

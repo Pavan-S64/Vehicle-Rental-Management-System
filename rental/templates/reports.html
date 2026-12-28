@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports - Vehicle Rental{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">Reports ({{ current_year }})</h3>
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <h3 class="mb-0">{{ total_bookings }}</h3>
+                <small class="text-muted">Total Bookings (All Time)</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <h3 class="mb-0">₹{{ total_revenue }}</h3>
+                <small class="text-muted">Total Revenue (All Time)</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title mb-3">Monthly Revenue - {{ current_year }}</h5>
+        <canvas id="revenueChart" height="90"></canvas>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title mb-3">Most Rented Vehicles</h5>
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Vehicle</th>
+                    <th>Times Booked</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for vehicle in most_rented %}
+                    <tr>
+                        <td>{{ vehicle.brand }} {{ vehicle.name }}</td>
+                        <td>{{ vehicle.booking_count }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="2" class="text-muted">No bookings yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+    const revenueLabels = [
+        {% for row in monthly_revenue %}"{{ row.month|date:"M" }}",{% endfor %}
+    ];
+    const revenueValues = [
+        {% for row in monthly_revenue %}{{ row.total }},{% endfor %}
+    ];
+
+    new Chart(document.getElementById('revenueChart'), {
+        type: 'line',
+        data: {
+            labels: revenueLabels,
+            datasets: [{
+                label: 'Revenue (₹)',
+                data: revenueValues,
+                borderColor: '#2563EB',
+                backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                tension: 0.3,
+                fill: true,
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>
+{% endblock %}

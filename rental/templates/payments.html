@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Payments History - VRMS{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h3 class="mb-4 fw-bold">Payment History</h3>
+
+    {% if payments %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle shadow-sm rounded overflow-hidden">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Vehicle</th>
+                    <th>Date</th>
+                    <th>Method</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for payment in payments %}
+                    <tr>
+                        <td class="font-monospace text-muted">{{ payment.transaction_id }}</td>
+                        <td class="fw-semibold">{{ payment.booking.vehicle.brand }} {{ payment.booking.vehicle.name }}</td>
+                        <td>{{ payment.payment_date|date:"M d, Y h:i A" }}</td>
+                        <td>{{ payment.payment_method }}</td>
+                        <td class="fw-bold text-success">₹{{ payment.amount }}</td>
+                        <td>
+                            {% if payment.is_successful %}
+                                <span class="badge bg-success">Successful</span>
+                            {% else %}
+                                <span class="badge bg-danger">Failed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="text-center p-5 rounded shadow-sm border bg-body-tertiary">
+            <i class="fa-solid fa-receipt fa-3x text-muted mb-3 opacity-50"></i>
+            <h5 class="fw-bold">No Payments Found</h5>
+            <p class="text-muted mb-0">You have not completed any payments yet.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

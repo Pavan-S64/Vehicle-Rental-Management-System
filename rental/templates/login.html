@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - Vehicle Rental{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Default Dark Mode Theme Variables */
+    :root {
+        --login-card-bg: #0f172a;
+        --input-bg: #1e293b;
+        --input-border: rgba(255, 255, 255, 0.12);
+        --input-text: #f8fafc;
+        --input-placeholder: #94a3b8;
+        --text-heading: #ffffff;
+        --text-body: #94a3b8;
+        --brand-blue: #1683ff;
+    }
+
+    /* Light Mode Theme Variables */
+    [data-bs-theme="light"],
+    body.light-mode {
+        --login-card-bg: #f8fafc;
+        --input-bg: #e2e8f0;             
+        --input-border: #cbd5e1;         
+        --input-text: #0f172a;           
+        --input-placeholder: #475569;    
+        --text-heading: #0f172a;
+        --text-body: #475569;
+        --brand-blue: #1683ff;
+    }
+
+    .login-card {
+        border: 1px solid var(--input-border) !important;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        background-color: var(--login-card-bg) !important;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        transition: background-color 0.3s ease;
+    }
+
+    .login-hero {
+        background: linear-gradient(135deg, rgba(11, 19, 41, 0.92) 0%, rgba(15, 23, 42, 0.85) 100%),
+                    url("{% static 'images/car-off.jpeg' %}") center / cover no-repeat !important;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 3.5rem 2.5rem;
+    }
+
+    .form-section {
+        background-color: var(--login-card-bg) !important;
+        transition: background-color 0.3s ease;
+    }
+
+    .form-floating > .form-control,
+    .form-floating > .form-control:focus {
+        background-color: var(--input-bg) !important;
+        border-color: var(--input-border) !important;
+        color: var(--input-text) !important;
+    }
+
+    .form-floating > label {
+        color: var(--input-placeholder) !important;
+    }
+
+    .form-control:focus {
+        border-color: var(--brand-blue) !important;
+        box-shadow: 0 0 0 4px rgba(22, 131, 255, 0.25) !important;
+    }
+
+    .dynamic-heading {
+        color: var(--text-heading) !important;
+    }
+
+    .dynamic-subtext {
+        color: var(--text-body) !important;
+    }
+
+    .btn-login {
+        background-color: var(--brand-blue);
+        border: none;
+        padding: 0.85rem;
+        font-weight: 600;
+        border-radius: 0.6rem;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .btn-login:hover {
+        background-color: #0066e6;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(22, 131, 255, 0.35);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-lg-10 col-xl-9">
+        <div class="card login-card">
+            <div class="row g-0">
+                
+                <!-- Left Hero Panel -->
+                <div class="col-lg-5 login-hero d-none d-lg-flex">
+                    <div>
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="fa-solid fa-car-side fa-2x me-2"></i>
+                            <span class="fs-4 fw-bold tracking-wide">VRMS</span>
+                        </div>
+                        <h2 class="fw-bold mb-3">Welcome Back!</h2>
+                        <p class="opacity-75 mb-4">Log in to manage your active rentals, view booking history, and reserve your next ride.</p>
+                    </div>
+
+                    <div class="pt-4 border-top border-white-20 opacity-75">
+                        <small>&copy; {% now "Y" %} Vehicle Rental System. Safe & Secure.</small>
+                    </div>
+                </div>
+
+                <!-- Right Form Section -->
+                <div class="col-lg-7 form-section p-4 p-md-5 my-auto">
+                    <div class="mb-4">
+                        <h3 class="fw-bold dynamic-heading mb-1">Account Login</h3>
+                        <p class="dynamic-subtext small">Enter your credentials to access your account.</p>
+                    </div>
+
+                    <form method="POST" novalidate>
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger py-2 small mb-3">{{ form.non_field_errors }}</div>
+                        {% endif %}
+
+                        <!-- Username -->
+                        <div class="form-floating mb-3">
+                            {{ form.username }}
+                            <label>Username</label>
+                            {% if form.username.errors %}
+                                <div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-floating mb-4">
+                            {{ form.password }}
+                            <label>Password</label>
+                            {% if form.password.errors %}
+                                <div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-login w-100 text-white">
+                            <i class="fa-solid fa-right-to-bracket me-2"></i>Log In
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <span class="dynamic-subtext small">Don't have an account?</span>
+                        <a href="{% url 'register' %}" class="fw-bold text-decoration-none ms-1" style="color: var(--brand-blue);">Register here</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,443 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}VRMS - Rent the Perfect Vehicle for Every Journey{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Default Dark Mode Card Variables */
+    :root {
+        --card-bg: #0f172a;
+        /* Dark slate/blue */
+        --card-text: #f8fafc;
+        /* Off-white */
+        --card-subtext: #94a3b8;
+        /* Muted grey */
+        --card-border: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Light Mode Card Variables (Noticeable Grey Palette) */
+    [data-bs-theme="light"],
+    body.light-mode {
+        --card-bg: #e2e8f0;
+        /* Distinct Medium Grey */
+        --card-text: #0f172a;
+        /* Deep slate text */
+        --card-subtext: #475569;
+        /* Darker grey text for readability */
+        --card-border: #cbd5e1;
+        /* Crisp border outline */
+    }
+
+    /* Hero & CTA Dark Backgrounds */
+    .hero-section,
+    .cta-section {
+        background: var(--vrms-hero-bg, #0b1329) !important;
+        border-radius: 24px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-glow {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: var(--vrms-blue, #1683ff);
+        filter: blur(140px);
+        opacity: 0.25;
+        border-radius: 50%;
+        top: -50px;
+        right: -50px;
+        pointer-events: none;
+    }
+
+    .category-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        background: rgba(22, 131, 255, 0.15);
+        color: #1683ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .step-number {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: var(--vrms-blue, #1683ff);
+        color: #ffffff;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    /* Card Styling */
+    .vrms-card {
+        background: var(--card-bg) !important;
+        border: 1px solid var(--card-border) !important;
+        color: var(--card-text) !important;
+        transition: transform 0.25s ease, background 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .vrms-card h4,
+    .vrms-card h5,
+    .vrms-card h6,
+    .vrms-card .card-title {
+        color: var(--card-text) !important;
+    }
+
+    .vrms-card .text-muted {
+        color: var(--card-subtext) !important;
+    }
+
+    /* Hover Elevation */
+    .category-card:hover,
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        border-color: #1683ff !important;
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Hero Banner Settings */
+    .hero-banner-bg {
+        background: linear-gradient(90deg, #0b1329 0%, rgba(11, 19, 41, 0.95) 42%, rgba(11, 19, 41, 0) 65%),
+        url("{% static 'images/car-off.jpeg' %}") center right/cover no-repeat !important;
+    }
+
+    [data-bs-theme="light"] .hero-banner-bg,
+    body.light-mode .hero-banner-bg {
+        background: linear-gradient(90deg, #0b1329 0%, rgba(11, 19, 41, 0.95) 42%, rgba(11, 19, 41, 0) 65%),
+        url("{% static 'images/car-on.jpeg' %}") center right/cover no-repeat !important;
+    }
+
+    .hero-section h1,
+    .hero-section p,
+    .cta-section h2,
+    .cta-section p {
+        color: #ffffff !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container my-4">
+    <!-- HERO SECTION -->
+    <section class="hero-section p-4 p-md-5 mb-5 shadow-lg hero-banner-bg">
+        <div class="hero-glow"></div>
+        <div class="row align-items-center g-4 my-2">
+            <div class="col-lg-8 py-4">
+                <span class="badge px-3 py-2 rounded-pill mb-3"
+                    style="background-color: rgba(22, 131, 255, 0.25); color: #60A5FA; border: 1px solid rgba(96, 165, 250, 0.3);">
+                    <i class="fa-solid fa-sparkles me-1"></i> YOUR JOURNEY. YOUR VEHICLE.
+                </span>
+                <h1 class="display-4 fw-extrabold mb-3 lh-sm">
+                    Rent the Perfect Vehicle for Every Journey
+                </h1>
+                <p class="fs-5 text-white-50 mb-4 pe-lg-5" style="max-width: 650px;">
+                    Browse our fleet of well-maintained cars and bikes. Book online in minutes and get ready for your
+                    next adventure.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    {% if user.is_authenticated and not user.is_staff %}
+                    <a href="{% url 'vehicle_list' %}" class="btn btn-brand btn-lg px-4 rounded-pill">
+                        <i class="fa-solid fa-car me-2"></i>Browse Vehicles
+                    </a>
+                    {% elif not user.is_authenticated %}
+                    <a href="{% url 'register' %}" class="btn btn-brand btn-lg px-4 rounded-pill">
+                        Get Started <i class="fa-solid fa-arrow-right ms-2 fs-6"></i>
+                    </a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-4 rounded-pill">Login</a>
+                    {% else %}
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-brand btn-lg px-4 rounded-pill">Go to
+                        Dashboard</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPLORE BY CATEGORY -->
+    <section class="mb-5">
+        <h2 class="fw-bold mb-1">Explore by Category</h2>
+        <p class="text-muted mb-4">Find the exact type of ride tailored for your trip.</p>
+
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <a href="{% url 'vehicle_list' %}?category=sedan" class="text-decoration-none">
+                    <div class="vrms-card category-card p-4 text-center h-100">
+                        <div class="category-icon mx-auto">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1 text-white">Sedans & Hatchbacks</h6>
+                        <span class="small text-muted">Daily Commute</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="{% url 'vehicle_list' %}?category=suv" class="text-decoration-none">
+                    <div class="vrms-card category-card p-4 text-center h-100">
+                        <div class="category-icon mx-auto">
+                            <i class="fa-solid fa-van-shuttle"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1 text-white">SUVs & Cruisers</h6>
+                        <span class="small text-muted">Family Trips</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="{% url 'vehicle_list' %}?category=bike" class="text-decoration-none">
+                    <div class="vrms-card category-card p-4 text-center h-100">
+                        <div class="category-icon mx-auto">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1 text-white">Motorbikes</h6>
+                        <span class="small text-muted">Quick Rides</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="{% url 'vehicle_list' %}?category=ev" class="text-decoration-none">
+                    <div class="vrms-card category-card p-4 text-center h-100">
+                        <div class="category-icon mx-auto">
+                            <i class="fa-solid fa-charging-station"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1 text-white">EV Fleet</h6>
+                        <span class="small text-muted">Eco Travel</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVAILABLE VEHICLES SECTION -->
+    <section class="mb-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Available Vehicles</h2>
+                <p class="text-muted mb-0">Choose from our selection of vehicles and find the right one for your
+                    journey.</p>
+            </div>
+            {% if user.is_authenticated and not user.is_staff %}
+            <a href="{% url 'vehicle_list' %}"
+                class="btn btn-link text-decoration-none text-primary p-0 mt-2 mt-md-0 fw-semibold">
+                View All Vehicles <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="row g-4">
+            {% for vehicle in featured_vehicles %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 vrms-card hover-lift overflow-hidden">
+                    <div class="position-relative">
+                        {% if vehicle.image %}
+                        <img src="{{ vehicle.image.url }}" class="card-img-top"
+                            alt="{{ vehicle.brand }} {{ vehicle.name }}" style="height: 220px; object-fit: cover;">
+                        {% else %}
+                        <div class="bg-body-tertiary d-flex align-items-center justify-content-center"
+                            style="height: 220px;">
+                            <i class="fa-solid fa-car-rear fa-3x text-secondary opacity-50"></i>
+                        </div>
+                        {% endif %}
+                        <span
+                            class="position-absolute top-0 end-0 m-3 badge rounded-pill bg-dark bg-opacity-75 backdrop-blur px-3 py-2">
+                            {{ vehicle.status|default:"Available" }}
+                        </span>
+                    </div>
+
+                    <div class="card-body d-flex flex-column p-4">
+                        <h5 class="card-title fw-bold mb-2 text-white">{{ vehicle.brand }} {{ vehicle.name }}</h5>
+
+                        <div class="d-flex align-items-center gap-3 text-muted small mb-3">
+                            <span><i class="fa-solid fa-gas-pump me-1"></i>{{ vehicle.fuel_type }}</span>
+                            <span>•</span>
+                            <span><i class="fa-solid fa-users me-1"></i>{{ vehicle.seating_capacity|default:"-" }}
+                                Seats</span>
+                        </div>
+
+                        <div
+                            class="mt-auto pt-3 border-top border-secondary d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="text-muted small d-block">Daily Rate</span>
+                                <p class="h5 fw-bold mb-0 text-primary">₹{{ vehicle.daily_rate|default:"0" }}<span
+                                        class="fs-6 text-muted fw-normal">/day</span></p>
+                            </div>
+                            <a href="{% url 'vehicle_detail' vehicle.pk %}"
+                                class="btn btn-brand btn-sm px-3 rounded-pill">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="vrms-card p-5 text-center my-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle mb-3"
+                        style="width: 70px; height: 70px;">
+                        <i class="fa-solid fa-car-tunnel fs-2"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2 text-white">No Vehicles Available Right Now</h4>
+                    <p class="text-muted mb-3" style="max-width: 450px; margin: 0 auto;">
+                        We're currently updating our fleet availability. Please check back soon or explore our main
+                        catalog.
+                    </p>
+                    <a href="{% url 'vehicle_list' %}" class="btn btn-brand btn-sm px-4 rounded-pill">
+                        Browse Full Fleet
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="mb-5 py-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-2">How It Works</h2>
+            <p class="text-muted">Rent your vehicle in four effortless steps.</p>
+        </div>
+
+        <div class="row g-4 align-items-center">
+            <!-- Key Handover Image Banner -->
+            <div class="col-lg-5">
+                <div class="position-relative overflow-hidden rounded-4 shadow-sm border border-secondary h-100">
+                    <img src="{% static 'images/key-handover.jpeg' %}" alt="Car Key Handover"
+                        class="img-fluid w-100 h-100 object-fit-cover" style="min-height: 380px;">
+                    <div class="position-absolute bottom-0 start-0 end-0 p-4"
+                        style="background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);">
+                        <p class="text-white fw-semibold mb-0 fs-5">Seamless Pickups & Instant Keys</p>
+                        <small class="text-white-50">Quick verification and off you go!</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Step Cards -->
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="vrms-card hover-lift p-4 h-100 position-relative">
+                            <div class="step-number">01</div>
+                            <h5 class="fw-bold mb-2 text-white">Search</h5>
+                            <p class="text-muted small mb-0">Browse our fleet and locate a vehicle that fits your
+                                specific needs.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="vrms-card hover-lift p-4 h-100 position-relative">
+                            <div class="step-number">02</div>
+                            <h5 class="fw-bold mb-2 text-white">Choose</h5>
+                            <p class="text-muted small mb-0">View complete specifications, rental pricing, and available
+                                slots.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="vrms-card hover-lift p-4 h-100 position-relative">
+                            <div class="step-number">03</div>
+                            <h5 class="fw-bold mb-2 text-white">Book</h5>
+                            <p class="text-muted small mb-0">Select your pickup/return dates and submit your booking
+                                online.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="vrms-card hover-lift p-4 h-100 position-relative">
+                            <div class="step-number">04</div>
+                            <h5 class="fw-bold mb-2 text-white">Drive</h5>
+                            <p class="text-muted small mb-0">Pick up your vehicle key and enjoy a smooth, reliable
+                                journey.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE VRMS -->
+    <section class="mb-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-2">Why Choose VRMS?</h2>
+            <p class="text-muted">Built for convenience, safety, and transparent rentals.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="vrms-card hover-lift p-4 h-100">
+                    <div class="text-primary mb-3">
+                        <i class="fa-solid fa-calendar-check fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2 text-white">Easy Booking</h5>
+                    <p class="text-muted small mb-0">Book your preferred vehicle within minutes through our streamlined
+                        online platform.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="vrms-card hover-lift p-4 h-100">
+                    <div class="text-primary mb-3">
+                        <i class="fa-solid fa-car-side fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2 text-white">Wide Selection</h5>
+                    <p class="text-muted small mb-0">Choose from various types of cars and bikes suited for any trip
+                        requirement.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="vrms-card hover-lift p-4 h-100">
+                    <div class="text-primary mb-3">
+                        <i class="fa-solid fa-receipt fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2 text-white">Transparent Pricing</h5>
+                    <p class="text-muted small mb-0">Know your exact daily charges upfront with zero hidden rental fees.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="vrms-card hover-lift p-4 h-100">
+                    <div class="text-primary mb-3">
+                        <i class="fa-solid fa-shield-halved fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2 text-white">Reliable Experience</h5>
+                    <p class="text-muted small mb-0">Vehicles undergo periodic quality checks to ensure a safe,
+                        hassle-free ride.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION SECTION -->
+    <section class="cta-section p-5 text-center my-5 overflow-hidden position-relative shadow-lg">
+        <div class="position-relative" style="z-index: 1;">
+            <h2 class="display-6 fw-bold mb-3 text-white">Ready for Your Next Journey?</h2>
+            <p class="fs-5 text-white-50 mb-4 mx-auto" style="max-width: 600px;">
+                Find the right vehicle, choose your dates, and start planning your trip today with VRMS.
+            </p>
+            {% if user.is_authenticated and not user.is_staff %}
+            <a href="{% url 'vehicle_list' %}" class="btn btn-brand btn-lg px-5 rounded-pill">Browse Vehicles</a>
+            {% else %}
+            <a href="{% url 'register' %}" class="btn btn-brand btn-lg px-5 rounded-pill">Create Account</a>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+<script>
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            html.setAttribute('data-bs-theme', newTheme);
+            document.body.classList.toggle('light-mode', newTheme === 'light');
+        });
+    }
+</script>
+
+{% endblock %}

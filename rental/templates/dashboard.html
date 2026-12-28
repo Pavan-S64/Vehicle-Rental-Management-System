@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - Vehicle Rental{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* CSS Variables matching home.html */
+    :root {
+        --card-bg: #0f172a;          /* Dark slate/blue */
+        --card-text: #f8fafc;        /* Off-white */
+        --card-subtext: #94a3b8;     /* Muted grey */
+        --card-border: rgba(255, 255, 255, 0.08);
+    }
+
+    [data-bs-theme="light"],
+    body.light-mode {
+        --card-bg: #e2e8f0;          /* Distinct Medium Grey */
+        --card-text: #0f172a;        /* Deep slate text */
+        --card-subtext: #475569;     /* Darker grey text for readability */
+        --card-border: #cbd5e1;      /* Crisp border outline */
+    }
+
+    /* Card Styling applied to dashboard elements */
+    .vrms-card {
+        background: var(--card-bg) !important;
+        border: 1px solid var(--card-border) !important;
+        color: var(--card-text) !important;
+        border-radius: 16px;
+        transition: transform 0.25s ease, background 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .vrms-card h4,
+    .vrms-card h5,
+    .vrms-card h6,
+    .vrms-card .card-title {
+        color: var(--card-text) !important;
+    }
+
+    .vrms-card .text-muted,
+    .vrms-card .dashboard-label {
+        color: var(--card-subtext) !important;
+    }
+
+    /* Hover Elevation matching home.html */
+    .vrms-card-hover:hover {
+        transform: translateY(-5px);
+        border-color: #1683ff !important;
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Management Buttons matching theme variables */
+    .btn-vrms-action {
+        background: var(--card-bg) !important;
+        border: 1px solid var(--card-border) !important;
+        color: var(--card-text) !important;
+        border-radius: 12px;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-vrms-action:hover {
+        transform: translateY(-3px);
+        border-color: #1683ff !important;
+        box-shadow: 0 8px 16px rgba(22, 131, 255, 0.15);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+
+    <h3 class="fw-bold mb-4">Admin Dashboard</h3>
+
+    <!-- Summary Metrics Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card vrms-card vrms-card-hover text-center h-100 p-2">
+                <div class="card-body p-2 d-flex flex-column justify-content-center">
+                    <i class="fa-solid fa-car fa-2x mb-2" style="color: #2563EB;"></i>
+                    <h4 class="mb-0 fw-bold">{{ total_vehicles }}</h4>
+                    <span class="dashboard-label small">Total Vehicles</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card vrms-card vrms-card-hover text-center h-100 p-2">
+                <div class="card-body p-2 d-flex flex-column justify-content-center">
+                    <i class="fa-solid fa-circle-check fa-2x mb-2" style="color: #22C55E;"></i>
+                    <h4 class="mb-0 fw-bold">{{ available_vehicles }}</h4>
+                    <span class="dashboard-label small">Available</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card vrms-card vrms-card-hover text-center h-100 p-2">
+                <div class="card-body p-2 d-flex flex-column justify-content-center">
+                    <i class="fa-solid fa-calendar-days fa-2x mb-2" style="color: #F59E0B;"></i>
+                    <h4 class="mb-0 fw-bold">{{ booked_vehicles }}</h4>
+                    <span class="dashboard-label small">Currently Booked</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card vrms-card vrms-card-hover text-center h-100 p-2">
+                <div class="card-body p-2 d-flex flex-column justify-content-center">
+                    <i class="fa-solid fa-users fa-2x mb-2" style="color: #2563EB;"></i>
+                    <h4 class="mb-0 fw-bold">{{ total_customers }}</h4>
+                    <span class="dashboard-label small">Customers</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card vrms-card vrms-card-hover text-center h-100 p-2">
+                <div class="card-body p-2 d-flex flex-column justify-content-center">
+                    <i class="fa-solid fa-clipboard-list fa-2x mb-2" style="color: #2563EB;"></i>
+                    <h4 class="mb-0 fw-bold">{{ total_bookings }}</h4>
+                    <span class="dashboard-label small">Total Bookings</span>
+                    {% if pending_bookings %}
+                        <div><span class="badge bg-warning text-dark mt-2 fw-semibold">{{ pending_bookings }} pending</span></div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card vrms-card vrms-card-hover text-center h-100 p-2">
+                <div class="card-body p-2 d-flex flex-column justify-content-center">
+                    <i class="fa-solid fa-indian-rupee-sign fa-2x mb-2" style="color: #22C55E;"></i>
+                    <h4 class="mb-0 fw-bold">₹{{ total_revenue }}</h4>
+                    <span class="dashboard-label small">Total Revenue</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Management Controls Section -->
+    <h5 class="fw-bold mb-3">Manage</h5>
+    <div class="row g-3">
+        <div class="col-md-3">
+            <a href="{% url 'manage_vehicles' %}" class="btn btn-vrms-action w-100 py-3 text-start px-3 d-flex align-items-center">
+                <i class="fa-solid fa-car-side me-3" style="color: #1683ff;"></i>
+                <span class="fw-semibold">Manage Vehicles</span>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="{% url 'manage_customers' %}" class="btn btn-vrms-action w-100 py-3 text-start px-3 d-flex align-items-center">
+                <i class="fa-solid fa-users me-3" style="color: #1683ff;"></i>
+                <span class="fw-semibold">Manage Customers</span>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="{% url 'manage_bookings' %}" class="btn btn-vrms-action w-100 py-3 text-start px-3 d-flex align-items-center">
+                <i class="fa-solid fa-clipboard-check me-3" style="color: #1683ff;"></i>
+                <span class="fw-semibold">Manage Bookings</span>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="{% url 'manage_payments' %}" class="btn btn-vrms-action w-100 py-3 text-start px-3 d-flex align-items-center">
+                <i class="fa-solid fa-credit-card me-3" style="color: #1683ff;"></i>
+                <span class="fw-semibold">Manage Payments</span>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="{% url 'reports' %}" class="btn btn-vrms-action w-100 py-3 text-start px-3 d-flex align-items-center">
+                <i class="fa-solid fa-chart-line me-3" style="color: #1683ff;"></i>
+                <span class="fw-semibold">Reports</span>
+            </a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
